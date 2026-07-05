@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bella Cucina | Authentic Italian Restaurant</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#c0392b',
+                        secondary: '#1a1a1a',
+                        cream: '#fdf6ec'
+                    },
+                    fontFamily: {
+                        display: ['Georgia', 'serif']
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-cream text-secondary">
+
+    <!-- Navbar -->
+    <header class="fixed top-0 left-0 right-0 z-50 bg-secondary/95 backdrop-blur text-white">
+        <nav class="max-w-6xl mx-auto flex items-center justify-between px-6 py-4">
+            <a href="#" class="text-2xl font-display font-bold text-primary">Bella Cucina</a>
+
+            <ul id="nav-links" class="hidden md:flex items-center gap-8 text-sm uppercase tracking-wide">
+                <li><a href="#home" class="hover:text-primary transition">Home</a></li>
+                <li><a href="#about" class="hover:text-primary transition">About</a></li>
+                <li><a href="#menu" class="hover:text-primary transition">Menu</a></li>
+                <li><a href="#testimonials" class="hover:text-primary transition">Reviews</a></li>
+                <li><a href="#contact" class="hover:text-primary transition">Contact</a></li>
+            </ul>
+
+            <a href="#contact" class="hidden md:inline-block bg-primary hover:bg-red-700 transition px-5 py-2 rounded text-sm font-semibold">Book a Table</a>
+
+            <button id="menu-toggle" class="md:hidden text-2xl" aria-label="Toggle menu">&#9776;</button>
+        </nav>
+
+        <ul id="mobile-menu" class="hidden md:hidden flex-col gap-4 px-6 pb-6 text-sm uppercase tracking-wide">
+            <li><a href="#home" class="block hover:text-primary transition">Home</a></li>
+            <li><a href="#about" class="block hover:text-primary transition">About</a></li>
+            <li><a href="#menu" class="block hover:text-primary transition">Menu</a></li>
+            <li><a href="#testimonials" class="block hover:text-primary transition">Reviews</a></li>
+            <li><a href="#contact" class="block hover:text-primary transition">Contact</a></li>
+        </ul>
+    </header>
+
+    <!-- Hero -->
+    <section id="home" class="relative h-screen min-h-[600px] flex items-center justify-center text-center text-white bg-secondary">
+        <div class="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1414235077428-338989a2e8c0?q=80&w=1600&auto=format&fit=crop')] bg-cover bg-center opacity-50"></div>
+        <div class="relative z-10 max-w-2xl px-6">
+            <p class="uppercase tracking-[0.3em] text-primary mb-4 text-sm">Fine Italian Dining</p>
+            <h1 class="font-display text-4xl md:text-6xl font-bold mb-6 leading-tight">Taste the Tradition, Feel the Passion</h1>
+            <p class="text-gray-200 mb-8">Fresh ingredients, timeless recipes, and a warm atmosphere await you at Bella Cucina.</p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <a href="#menu" class="bg-primary hover:bg-red-700 transition px-8 py-3 rounded font-semibold">View Menu</a>
+                <a href="#contact" class="border border-white hover:bg-white hover:text-secondary transition px-8 py-3 rounded font-semibold">Reserve a Table</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- About -->
+    <section id="about" class="py-20 px-6">
+        <div class="max-w-6xl mx-auto grid md:grid-cols-2 gap-12 items-center">
+            <img src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?q=80&w=1000&auto=format&fit=crop"
+                 alt="Chef preparing a dish" class="rounded-lg shadow-xl w-full h-96 object-cover">
+            <div>
+                <p class="uppercase tracking-[0.3em] text-primary mb-3 text-sm">Our Story</p>
+                <h2 class="font-display text-3xl md:text-4xl font-bold mb-6">A Family Recipe Since 1985</h2>
+                <p class="text-gray-700 mb-4">Bella Cucina began as a small family kitchen and has grown into a beloved neighborhood restaurant, serving authentic Italian dishes made from recipes passed down through generations.</p>
+                <p class="text-gray-700 mb-8">Every plate is crafted with fresh, locally-sourced ingredients and a whole lot of love.</p>
+                <div class="grid grid-cols-3 gap-6 text-center">
+                    <div>
+                        <p class="text-3xl font-bold text-primary">35+</p>
+                        <p class="text-sm text-gray-600">Years of Service</p>
+                    </div>
+                    <div>
+                        <p class="text-3xl font-bold text-primary">120</p>
+                        <p class="text-sm text-gray-600">Menu Items</p>
+                    </div>
+                    <div>
+                        <p class="text-3xl font-bold text-primary">50k+</p>
+                        <p class="text-sm text-gray-600">Happy Guests</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Menu -->
+    <section id="menu" class="py-20 px-6 bg-secondary text-white">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center mb-12">
+                <p class="uppercase tracking-[0.3em] text-primary mb-3 text-sm">What We Serve</p>
+                <h2 class="font-display text-3xl md:text-4xl font-bold">Our Menu</h2>
+            </div>
+
+            <!-- Filter tabs -->
+            <div id="menu-tabs" class="flex flex-wrap justify-center gap-3 mb-12">
+                <button data-filter="all" class="menu-tab active-tab px-5 py-2 rounded-full border border-primary transition">All</button>
+                <button data-filter="starters" class="menu-tab px-5 py-2 rounded-full border border-white/30 transition">Starters</button>
+                <button data-filter="mains" class="menu-tab px-5 py-2 rounded-full border border-white/30 transition">Mains</button>
+                <button data-filter="desserts" class="menu-tab px-5 py-2 rounded-full border border-white/30 transition">Desserts</button>
+            </div>
+
+            <div id="menu-items" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="menu-item" data-category="starters">
+                    <div class="flex justify-between items-baseline border-b border-white/20 pb-2 mb-2">
+                        <h3 class="font-semibold">Bruschetta al Pomodoro</h3>
+                        <span class="text-primary font-bold">$8</span>
+                    </div>
+                    <p class="text-gray-300 text-sm">Grilled bread, fresh tomato, basil, garlic, olive oil.</p>
+                </div>
+                <div class="menu-item" data-category="starters">
+                    <div class="flex justify-between items-baseline border-b border-white/20 pb-2 mb-2">
+                        <h3 class="font-semibold">Caprese Salad</h3>
+                        <span class="text-primary font-bold">$10</span>
+                    </div>
+                    <p class="text-gray-300 text-sm">Buffalo mozzarella, heirloom tomatoes, basil, balsamic glaze.</p>
+                </div>
+                <div class="menu-item" data-category="starters">
+                    <div class="flex justify-between items-baseline border-b border-white/20 pb-2 mb-2">
+                        <h3 class="font-semibold">Arancini</h3>
+                        <span class="text-primary font-bold">$9</span>
+                    </div>
+                    <p class="text-gray-300 text-sm">Crispy risotto balls stuffed with mozzarella and peas.</p>
+                </div>
+                <div class="menu-item" data-category="mains">
+                    <div class="flex justify-between items-baseline border-b border-white/20 pb-2 mb-2">
+                        <h3 class="font-semibold">Spaghetti Carbonara</h3>
+                        <span class="text-primary font-bold">$16</span>
+                    </div>
+                    <p class="text-gray-300 text-sm">Guanciale, egg yolk, pecorino romano, black pepper.</p>
+                </div>
+                <div class="menu-item" data-category="mains">
+                    <div class="flex justify-between items-baseline border-b border-white/20 pb-2 mb-2">
+                        <h3 class="font-semibold">Osso Buco</h3>
+                        <span class="text-primary font-bold">$28</span>
+                    </div>
+                    <p class="text-gray-300 text-sm">Braised veal shank with saffron risotto milanese.</p>
+                </div>
+                <div class="menu-item" data-category="mains">
+                    <div class="flex justify-between items-baseline border-b border-white/20 pb-2 mb-2">
+                        <h3 class="font-semibold">Margherita Pizza</h3>
+                        <span class="text-primary font-bold">$14</span>
+                    </div>
+                    <p class="text-gray-300 text-sm">San Marzano tomato, fior di latte, basil, extra virgin olive oil.</p>
+                </div>
+                <div class="menu-item" data-category="desserts">
+                    <div class="flex justify-between items-baseline border-b border-white/20 pb-2 mb-2">
+                        <h3 class="font-semibold">Tiramisu</h3>
+                        <span class="text-primary font-bold">$8</span>
+                    </div>
+                    <p class="text-gray-300 text-sm">Espresso-soaked ladyfingers, mascarpone cream, cocoa.</p>
+                </div>
+                <div class="menu-item" data-category="desserts">
+                    <div class="flex justify-between items-baseline border-b border-white/20 pb-2 mb-2">
+                        <h3 class="font-semibold">Panna Cotta</h3>
+                        <span class="text-primary font-bold">$7</span>
+                    </div>
+                    <p class="text-gray-300 text-sm">Vanilla bean cream with mixed berry compote.</p>
+                </div>
+                <div class="menu-item" data-category="desserts">
+                    <div class="flex justify-between items-baseline border-b border-white/20 pb-2 mb-2">
+                        <h3 class="font-semibold">Cannoli Siciliani</h3>
+                        <span class="text-primary font-bold">$7</span>
+                    </div>
+                    <p class="text-gray-300 text-sm">Crisp shells filled with sweet ricotta and chocolate chips.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section id="testimonials" class="py-20 px-6">
+        <div class="max-w-3xl mx-auto text-center">
+            <p class="uppercase tracking-[0.3em] text-primary mb-3 text-sm">Testimonials</p>
+            <h2 class="font-display text-3xl md:text-4xl font-bold mb-12">What Our Guests Say</h2>
+
+            <div id="testimonial-wrap" class="relative overflow-hidden">
+                <div id="testimonial-track" class="flex transition-transform duration-500">
+                    <div class="min-w-full px-4">
+                        <p class="text-lg italic text-gray-700 mb-4">"Best carbonara I've had outside of Rome. The atmosphere is warm and the service is impeccable."</p>
+                        <p class="font-semibold text-primary">— Maria Gonzalez</p>
+                    </div>
+                    <div class="min-w-full px-4">
+                        <p class="text-lg italic text-gray-700 mb-4">"Bella Cucina is our go-to spot for anniversaries. Every dish feels made with love."</p>
+                        <p class="font-semibold text-primary">— James Whitfield</p>
+                    </div>
+                    <div class="min-w-full px-4">
+                        <p class="text-lg italic text-gray-700 mb-4">"Authentic flavors, generous portions, and a staff that treats you like family."</p>
+                        <p class="font-semibold text-primary">— Priya Nair</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flex justify-center gap-2 mt-8">
+                <button id="testimonial-prev" class="w-10 h-10 rounded-full border border-primary text-primary hover:bg-primary hover:text-white transition">&#8592;</button>
+                <button id="testimonial-next" class="w-10 h-10 rounded-full border border-primary text-primary hover:bg-primary hover:text-white transition">&#8594;</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact / Reservation -->
+    <section id="contact" class="py-20 px-6 bg-secondary text-white">
+        <div class="max-w-2xl mx-auto text-center">
+            <p class="uppercase tracking-[0.3em] text-primary mb-3 text-sm">Get In Touch</p>
+            <h2 class="font-display text-3xl md:text-4xl font-bold mb-6">Reserve Your Table</h2>
+            <p class="text-gray-300 mb-10">Call us at (555) 123-4567 or fill out the form below and we'll confirm your reservation shortly.</p>
+
+            <form id="reservation-form" class="grid sm:grid-cols-2 gap-4 text-left">
+                <div>
+                    <label class="block text-sm mb-1" for="res-name">Name</label>
+                    <input id="res-name" type="text" required class="w-full rounded px-3 py-2 text-secondary" placeholder="Your name">
+                </div>
+                <div>
+                    <label class="block text-sm mb-1" for="res-email">Email</label>
+                    <input id="res-email" type="email" required class="w-full rounded px-3 py-2 text-secondary" placeholder="you@example.com">
+                </div>
+                <div>
+                    <label class="block text-sm mb-1" for="res-date">Date</label>
+                    <input id="res-date" type="date" required class="w-full rounded px-3 py-2 text-secondary">
+                </div>
+                <div>
+                    <label class="block text-sm mb-1" for="res-guests">Guests</label>
+                    <select id="res-guests" class="w-full rounded px-3 py-2 text-secondary">
+                        <option>1</option>
+                        <option>2</option>
+                        <option selected>3</option>
+                        <option>4</option>
+                        <option>5+</option>
+                    </select>
+                </div>
+                <div class="sm:col-span-2">
+                    <button type="submit" class="w-full bg-primary hover:bg-red-700 transition px-8 py-3 rounded font-semibold">Book Now</button>
+                </div>
+            </form>
+            <p id="reservation-success" class="hidden mt-4 text-green-400 font-semibold">Thank you! Your reservation request has been received.</p>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-8 px-6 bg-black text-gray-400 text-center text-sm">
+        <p>&copy; <span id="year"></span> Bella Cucina. All rights reserved.</p>
+    </footer>
+
+    <script>
+        // Mobile menu toggle
+        const menuToggle = document.getElementById('menu-toggle');
+        const mobileMenu = document.getElementById('mobile-menu');
+        menuToggle.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+            mobileMenu.classList.toggle('flex');
+        });
+        mobileMenu.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+                mobileMenu.classList.remove('flex');
+            });
+        });
+
+        // Menu filter tabs
+        const tabs = document.querySelectorAll('.menu-tab');
+        const items = document.querySelectorAll('.menu-item');
+        tabs.forEach(tab => {
+            tab.addEventListener('click', () => {
+                tabs.forEach(t => {
+                    t.classList.remove('active-tab', 'bg-primary');
+                    t.classList.add('border-white/30');
+                });
+                tab.classList.add('active-tab', 'bg-primary');
+                tab.classList.remove('border-white/30');
+
+                const filter = tab.dataset.filter;
+                items.forEach(item => {
+                    const show = filter === 'all' || item.dataset.category === filter;
+                    item.style.display = show ? '' : 'none';
+                });
+            });
+        });
+
+        // Testimonial slider
+        const track = document.getElementById('testimonial-track');
+        const slides = track.children.length;
+        let current = 0;
+        function updateSlide() {
+            track.style.transform = `translateX(-${current * 100}%)`;
+        }
+        document.getElementById('testimonial-prev').addEventListener('click', () => {
+            current = (current - 1 + slides) % slides;
+            updateSlide();
+        });
+        document.getElementById('testimonial-next').addEventListener('click', () => {
+            current = (current + 1) % slides;
+            updateSlide();
+        });
+        setInterval(() => {
+            current = (current + 1) % slides;
+            updateSlide();
+        }, 6000);
+
+        // Reservation form
+        document.getElementById('reservation-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            document.getElementById('reservation-success').classList.remove('hidden');
+            e.target.reset();
+        });
+
+        // Footer year
+        document.getElementById('year').textContent = new Date().getFullYear();
+    </script>
+</body>
+</html>
